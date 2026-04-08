@@ -1,6 +1,6 @@
 import os
 
-import psycopg2
+import psycopg
 from flask import Flask, flash, redirect, render_template, request, url_for
 
 app = Flask(__name__, template_folder="templates")
@@ -13,9 +13,9 @@ def conectar_db():
         "postgresql://practica01_mioa_user:q8RJKb14TMCH2v2O6leLN7XmPH47s8fB@dpg-d7b7ks450q8c73b1f7h0-a.oregon-postgres.render.com:5432/practica01_mioa",
     )
     if database_url:
-        return psycopg2.connect(database_url, sslmode="require")
+        return psycopg.connect(database_url, sslmode="require")
 
-    return psycopg2.connect(
+    return psycopg.connect(
         dbname=os.environ.get("DB_NAME", "postgres"),
         user=os.environ.get("DB_USER", "postgres"),
         password=os.environ.get("DB_PASSWORD", "postgres"),
